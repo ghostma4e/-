@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://bfei50qs6ssq5"]
+
+[ext_resource type="Script" uid="uid://cad5tyg4txgu0" path="res://враг.gd" id="1_opsec"]
+[ext_resource type="Texture2D" uid="uid://gr45dd2g5ive" path="res://Снимок экрана 2026-01-09 161650.png" id="2_opsec"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
+size = Vector2(66, 71)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_opsec"]
+radius = 50.0
+
+[node name="Враг" type="CharacterBody2D"]
+script = ExtResource("1_opsec")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(41, 134)
+texture = ExtResource("2_opsec")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(41, 132.5)
+shape = SubResource("RectangleShape2D_4c57u")
+
+[node name="ЗонаУрона" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ЗонаУрона"]
+position = Vector2(41, 135)
+shape = SubResource("CircleShape2D_opsec")
+
+[connection signal="area_entered" from="ЗонаУрона" to="." method="_on_зона_урона_area_entered"]
+[connection signal="body_entered" from="ЗонаУрона" to="." method="_on_зона_урона_body_entered"]

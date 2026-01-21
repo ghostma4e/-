@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://gg2x8kvctfr4"]
+
+[ext_resource type="Script" uid="uid://dly0i0ajmjc41" path="res://butterfly.gd" id="1_l7i6p"]
+[ext_resource type="Texture2D" uid="uid://d2fjksa64a6kv" path="res://butterfly.png" id="2_fn0p1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fn0p1"]
+radius = 45.044422
+
+[sub_resource type="Gradient" id="Gradient_l7i6p"]
+offsets = PackedFloat32Array(0, 0.98734176)
+colors = PackedColorArray(0.5019608, 0.6627451, 1, 0, 0.5028192, 0.6633025, 1, 1)
+
+[node name="Butterfly" type="Area2D"]
+collision_layer = 4
+script = ExtResource("1_l7i6p")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-1.0000014, 3.000001)
+scale = Vector2(0.1462536, 0.15245666)
+texture = ExtResource("2_fn0p1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_fn0p1")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+scale = Vector2(3, 3)
+amount = 100
+lifetime = 0.7
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(-1, 0)
+spread = 35.0
+gravity = Vector2(0, 20)
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_l7i6p")

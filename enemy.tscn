@@ -1,0 +1,75 @@
+[gd_scene load_steps=8 format=3 uid="uid://bbpup36byhqrk"]
+
+[ext_resource type="Script" uid="uid://cxa4ttcx8nljc" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="Texture2D" uid="uid://c8to8vq1yxrog" path="res://monk.png" id="2_4gyqm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qi2p4"]
+size = Vector2(28.55231, 44.95532)
+
+[sub_resource type="Animation" id="Animation_4gyqm"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_qi2p4"]
+resource_name = "enemy_Left"
+length = 0.7
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_iifgy"]
+resource_name = "enemy_Right"
+length = 0.7
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iifgy"]
+_data = {
+&"RESET": SubResource("Animation_4gyqm"),
+&"enemy_Left": SubResource("Animation_qi2p4"),
+&"enemy_Right": SubResource("Animation_iifgy")
+}
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemies"]]
+script = ExtResource("1_7k104")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-3.429222, 0.9860687)
+scale = Vector2(1.3017769, 0.85172975)
+texture = ExtResource("2_4gyqm")
+hframes = 10
+vframes = 5
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.8005066, -0.13518143)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_qi2p4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Sprite2D")
+libraries = {
+&"": SubResource("AnimationLibrary_iifgy")
+}
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]

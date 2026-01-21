@@ -1,0 +1,202 @@
+[gd_scene load_steps=9 format=3 uid="uid://bkm6cqcetsu17"]
+
+[ext_resource type="Script" uid="uid://bn5o3s0m587dm" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="VideoStream" uid="uid://b6pt56kwgpd2l" path="res://lv_0_20260110132527.ogv" id="2_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://dfnf8fxru5od8" path="res://Gemini_Generated_Image_bjd8mzbjd8mzbjd8-edited-free (carve.photos).png" id="3_fu7sn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vrkn"]
+bg_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8901961, 0.7882353, 0.5882353, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jix8l"]
+bg_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8901961, 0.7882353, 0.5882353, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fu7sn"]
+bg_color = Color(0.17017996, 0.17017996, 0.17017996, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8901961, 0.7882353, 0.5882353, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glbon"]
+bg_color = Color(0.0885599, 0.08855992, 0.08855986, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nlkkf"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_fu7sn")
+autoplay = true
+expand = true
+loop = true
+
+[node name="ExitButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.814
+anchor_top = 0.651
+anchor_right = 0.814
+anchor_bottom = 0.651
+offset_left = -86.72803
+offset_top = -25.848022
+offset_right = 87.27197
+offset_bottom = 26.151978
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_7vrkn")
+text = "ВЫХОД"
+
+[node name="SettingsButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.814
+anchor_top = 0.5
+anchor_right = 0.814
+anchor_bottom = 0.5
+offset_left = -86.72803
+offset_top = -26.0
+offset_right = 87.27197
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_jix8l")
+text = "НАСТРОЙКИ"
+
+[node name="StartButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.813
+anchor_top = 0.34300002
+anchor_right = 0.813
+anchor_bottom = 0.34300002
+offset_left = -86.57605
+offset_top = -26.264023
+offset_right = 87.42395
+offset_bottom = 25.735977
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_fu7sn")
+text = "ИГРАТЬ"
+
+[node name="GameLogo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.316
+anchor_top = 0.29900002
+anchor_right = 0.316
+anchor_bottom = 0.29900002
+offset_left = -374.032
+offset_top = -124.752014
+offset_right = 279.968
+offset_bottom = 125.247986
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_fu7sn")
+expand_mode = 1
+
+[node name="SettingPanel" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -6.0
+offset_top = -7.0
+offset_right = 1149.0
+offset_bottom = 647.0
+color = Color(0, 0, 0, 1)
+
+[node name="Назад" type="Button" parent="SettingPanel"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 537.0
+offset_right = 155.0
+offset_bottom = 595.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_glbon")
+text = "НАЗАД"
+
+[node name="CheckButton" type="CheckButton" parent="SettingPanel"]
+layout_mode = 0
+offset_left = 431.0
+offset_top = 266.0
+offset_right = 528.0
+offset_bottom = 361.0
+
+[node name="HSlider" type="HSlider" parent="SettingPanel"]
+layout_mode = 0
+offset_left = 368.0
+offset_top = 109.0
+offset_right = 790.0
+offset_bottom = 231.0
+
+[node name="TextEdit" type="TextEdit" parent="SettingPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.50100005
+anchor_top = 0.17400001
+anchor_right = 0.50100005
+anchor_bottom = 0.17400001
+offset_left = -76.65503
+offset_top = -18.27401
+offset_right = 76.34497
+offset_bottom = 13.72599
+grow_horizontal = 2
+theme_override_colors/search_result_color = Color(0, 0, 0, 1)
+theme_override_colors/selection_color = Color(0, 0, 0, 1)
+theme_override_colors/current_line_color = Color(0, 0, 0, 0.8)
+theme_override_styles/normal = SubResource("StyleBoxFlat_nlkkf")
+text = "Общая Громкость "
+
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="SettingPanel/Назад" to="." method="_on_назад_pressed"]
+[connection signal="toggled" from="SettingPanel/CheckButton" to="." method="_on_check_button_toggled"]
+[connection signal="value_changed" from="SettingPanel/HSlider" to="." method="_on_h_slider_value_changed"]
